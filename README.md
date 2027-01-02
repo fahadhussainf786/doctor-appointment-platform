@@ -11,9 +11,9 @@ Simple project, built step by step. Less code, every line commented.
 5. **Logic** — `lib/patient.ts` checks patient name, phone (10-15 digits) and reason before booking.
 6. **Database** — `db/schema.sql` makes PostgreSQL tables: `users`, `doctors`, `appointments`, `holds`, `waitlist`. Unique rule on doctor + date + slot stops double booking in the database itself. Cancelled booking frees the slot.
 7. **Database logic** — `lib/db.ts` connects with `DATABASE_URL`. `lib/store.ts` reads doctors with taken times, saves holds, bookings, cancellations and waitlist, reusing patient and slot logic.
-8. **API** — `GET /api/doctors?date=2026-12-29` gives doctors + free slots. `GET /api/appointments?doctorId=1&date=2026-12-29` lists bookings. `POST /api/appointments` books. `DELETE /api/appointments?id=5` cancels.
-9. **UI** — `app/page.tsx` shows patient form, doctor cards, free slots, booked slots with patient details and Cancel, waitlist names with Join, offer Accept/Decline. Page still uses demo memory until a real database is connected and page is wired to the API.
-10. **Tests** — `tests/` checks slots, holds, waitlist, patient validation, schema rules and database helpers. Tests do not need a live database.
+8. **API** — `GET /api/doctors?date=2026-12-29` gives doctors + free slots. `POST /api/holds` holds a slot for 5 minutes. `GET /api/appointments?doctorId=1&date=2026-12-29` lists bookings. `POST /api/appointments` books. `DELETE /api/appointments?id=5` cancels. `GET`/`POST /api/waitlist` lists and joins the waitlist.
+9. **UI** — `app/page.tsx` has a date picker, patient form, doctor cards, free slots, booked slots with patient details and Cancel, and waitlist names with Join. With `DATABASE_URL` set, the page uses the API for doctors, holds, bookings, cancellations and waitlist. Without a database, it clearly shows demo mode and uses page memory only (including waitlist offer Accept/Decline).
+10. **Tests** — `tests/` checks slots, holds, waitlist, patient validation, schema rules, database helpers. Tests do not need a live database.
 
 ## Run
 
@@ -34,5 +34,5 @@ Without `DATABASE_URL`, API honestly answers `503 DATABASE_URL is not set` and s
 
 ## Next steps (later)
 
-- Wire page UI to the API, then login roles (Patient / Doctor / Admin)
+- Login roles (Patient / Doctor / Admin), then waitlist offer Accept/Decline in database mode
 - Premium UI + deploy + portfolio
